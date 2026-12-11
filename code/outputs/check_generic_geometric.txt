@@ -1,0 +1,102 @@
+game  1 p=2/5 x1=316/1995 x2=32/285 r=3/2 signed kernel=True
+   T= 8 TV error=1.238e-01 Emax=2.0254 EJ=2.4837 labels=19
+   T=16 TV error=4.807e-03 Emax=2.3993 EJ=2.7419 labels=35
+   T=32 TV error=7.317e-06 Emax=2.3948 EJ=2.7265 labels=67
+   T=48 TV error=1.114e-08 Emax=2.3948 EJ=2.7264 labels=99
+game  2 p=3/10 x1=173/780 x2=317/1560 r=3/2 signed kernel=True
+   T= 8 TV error=2.319e-01 Emax=1.8689 EJ=2.2393 labels=19
+   T=16 TV error=8.945e-03 Emax=2.4934 EJ=2.8943 labels=35
+   T=32 TV error=1.361e-05 Emax=2.4964 EJ=2.8947 labels=67
+   T=48 TV error=2.072e-08 Emax=2.4964 EJ=2.8947 labels=99
+game  3 p=1/10 x1=53/778 x2=271/7780 r=3/2 signed kernel=True
+   T= 8 TV error=6.971e-02 Emax=0.6926 EJ=0.8156 labels=19
+   T=16 TV error=2.713e-03 Emax=1.0357 EJ=1.1581 labels=35
+   T=32 TV error=4.130e-06 Emax=1.0415 EJ=1.1614 labels=67
+   T=48 TV error=6.288e-09 Emax=1.0415 EJ=1.1614 labels=99
+game  4 p=1/10 x1=29/677 x2=53/1354 r=3/2 signed kernel=True
+   T= 8 TV error=5.729e-02 Emax=0.6452 EJ=0.7824 labels=19
+   T=16 TV error=2.228e-03 Emax=0.9505 EJ=1.0470 labels=35
+   T=32 TV error=3.392e-06 Emax=0.9544 EJ=1.0465 labels=67
+   T=48 TV error=5.164e-09 Emax=0.9544 EJ=1.0465 labels=99
+game  5 p=1/10 x1=46/305 x2=33/610 r=11/10 signed kernel=True
+   T=32 TV error=1.995e-01 Emax=0.5268 EJ=0.5696 labels=67
+   T=64 TV error=9.417e-03 Emax=1.8045 EJ=2.0130 labels=131
+   T=128 TV error=2.112e-05 Emax=1.8490 EJ=2.0593 labels=259
+   T=192 TV error=4.738e-08 Emax=1.8491 EJ=2.0593 labels=387
+game  6 p=1/5 x1=382/2585 x2=62/517 r=3/2 signed kernel=True
+   T= 8 TV error=9.409e-02 Emax=1.6039 EJ=1.8852 labels=19
+   T=16 TV error=3.642e-03 Emax=1.9172 EJ=2.1795 labels=35
+   T=32 TV error=5.542e-06 Emax=1.9226 EJ=2.1827 labels=67
+   T=48 TV error=8.438e-09 Emax=1.9226 EJ=2.1826 labels=99
+game  7 p=1/10 x1=58/235 x2=97/470 r=6/5 signed kernel=True
+   T=16 TV error=4.175e-01 Emax=0.6974 EJ=0.7996 labels=35
+   T=32 TV error=2.227e-02 Emax=2.5010 EJ=2.8605 labels=67
+   T=64 TV error=6.512e-05 Emax=2.5715 EJ=2.9402 labels=131
+   T=96 TV error=1.905e-07 Emax=2.5717 EJ=2.9404 labels=195
+game  8 p=1/5 x1=23/180 x2=19/270 r=3/2 signed kernel=True
+   T= 8 TV error=8.038e-02 Emax=1.4286 EJ=1.6759 labels=19
+   T=16 TV error=3.132e-03 Emax=1.7203 EJ=1.9516 labels=35
+   T=32 TV error=4.769e-06 Emax=1.7240 EJ=1.9521 labels=67
+   T=48 TV error=7.260e-09 Emax=1.7240 EJ=1.9521 labels=99
+game  9 p=1/10 x1=5/73 x2=4/73 r=3/2 signed kernel=True
+   T= 8 TV error=4.911e-02 Emax=0.9024 EJ=1.0490 labels=19
+   T=16 TV error=1.909e-03 Emax=1.1157 EJ=1.2431 labels=35
+   T=32 TV error=2.905e-06 Emax=1.1204 EJ=1.2457 labels=67
+   T=48 TV error=4.423e-09 Emax=1.1204 EJ=1.2457 labels=99
+game 10 p=3/10 x1=69/310 x2=177/620 r=3/2 signed kernel=True
+   T= 8 TV error=3.717e-01 Emax=1.6406 EJ=2.0767 labels=19
+   T=16 TV error=1.437e-02 Emax=2.6074 EJ=3.0364 labels=35
+   T=32 TV error=2.187e-05 Emax=2.6084 EJ=3.0292 labels=67
+   T=48 TV error=3.329e-08 Emax=2.6084 EJ=3.0291 labels=99
+game 11 p=1/5 x1=33/170 x2=19/170 r=3/2 signed kernel=True
+   T= 8 TV error=2.819e-01 Emax=0.9011 EJ=1.0582 labels=19
+   T=16 TV error=1.094e-02 Emax=2.0176 EJ=2.3347 labels=35
+   T=32 TV error=1.666e-05 Emax=2.0328 EJ=2.3481 labels=67
+   T=48 TV error=2.536e-08 Emax=2.0328 EJ=2.3481 labels=99
+game 12 p=3/10 x1=141/745 x2=417/1490 r=3/2 signed kernel=True
+   T= 8 TV error=8.390e-02 Emax=2.3783 EJ=2.8019 labels=19
+   T=16 TV error=3.239e-03 Emax=2.5625 EJ=2.9585 labels=35
+   T=32 TV error=4.929e-06 Emax=2.5665 EJ=2.9600 labels=67
+   T=48 TV error=7.504e-09 Emax=2.5665 EJ=2.9600 labels=99
+game 13 p=1/5 x1=254/825 x2=68/825 r=3/2 signed kernel=True
+   T= 8 TV error=2.418e-01 Emax=1.4820 EJ=1.7606 labels=19
+   T=16 TV error=9.388e-03 Emax=2.2275 EJ=2.5986 labels=35
+   T=32 TV error=1.429e-05 Emax=2.2399 EJ=2.6115 labels=67
+   T=48 TV error=2.176e-08 Emax=2.2399 EJ=2.6115 labels=99
+game 14 p=1/10 x1=38/395 x2=27/790 r=11/10 signed kernel=True
+   T=32 TV error=1.241e-01 Emax=0.5436 EJ=0.6255 labels=67
+   T=64 TV error=5.866e-03 Emax=1.4438 EJ=1.6010 labels=131
+   T=128 TV error=1.316e-05 Emax=1.4721 EJ=1.6279 labels=259
+   T=192 TV error=2.952e-08 Emax=1.4722 EJ=1.6279 labels=387
+game 15 p=3/10 x1=51/245 x2=33/196 r=3/2 signed kernel=True
+   T= 8 TV error=1.601e-01 Emax=1.9956 EJ=2.4110 labels=19
+   T=16 TV error=6.211e-03 Emax=2.4116 EJ=2.7966 labels=35
+   T=32 TV error=9.453e-06 Emax=2.4147 EJ=2.7943 labels=67
+   T=48 TV error=1.439e-08 Emax=2.4147 EJ=2.7942 labels=99
+game 16 p=1/10 x1=149/4110 x2=42/685 r=3/2 signed kernel=True
+   T= 8 TV error=8.212e-02 Emax=0.5714 EJ=0.6639 labels=19
+   T=16 TV error=3.197e-03 Emax=1.0103 EJ=1.1015 labels=35
+   T=32 TV error=4.867e-06 Emax=1.0171 EJ=1.1047 labels=67
+   T=48 TV error=7.410e-09 Emax=1.0170 EJ=1.1046 labels=99
+game 17 p=1/10 x1=56/1035 x2=5/207 r=11/10 signed kernel=True
+   T=32 TV error=3.596e-02 Emax=0.9089 EJ=1.0395 labels=67
+   T=64 TV error=1.702e-03 Emax=1.1817 EJ=1.2932 labels=131
+   T=128 TV error=3.817e-06 Emax=1.1901 EJ=1.2990 labels=259
+   T=192 TV error=8.563e-09 Emax=1.1901 EJ=1.2990 labels=387
+game 18 p=1/10 x1=72/385 x2=177/770 r=3/2 signed kernel=True
+   T= 8 TV error=3.050e-01 Emax=1.0322 EJ=1.2250 labels=19
+   T=16 TV error=1.179e-02 Emax=2.0342 EJ=2.3562 labels=35
+   T=32 TV error=1.794e-05 Emax=2.0607 EJ=2.3850 labels=67
+   T=48 TV error=2.732e-08 Emax=2.0608 EJ=2.3850 labels=99
+game 19 p=1/10 x1=16/75 x2=1/6 r=3/2 signed kernel=True
+   T= 8 TV error=2.256e-01 Emax=1.2112 EJ=1.4500 labels=19
+   T=16 TV error=8.730e-03 Emax=1.9392 EJ=2.2568 labels=35
+   T=32 TV error=1.329e-05 Emax=1.9601 EJ=2.2786 labels=67
+   T=48 TV error=2.023e-08 Emax=1.9601 EJ=2.2786 labels=99
+game 20 p=1/5 x1=189/1705 x2=268/1705 r=3/2 signed kernel=True
+   T= 8 TV error=1.857e-01 Emax=1.2196 EJ=1.4245 labels=19
+   T=16 TV error=7.192e-03 Emax=1.9128 EJ=2.1497 labels=35
+   T=32 TV error=1.095e-05 Emax=1.9223 EJ=2.1561 labels=67
+   T=48 TV error=1.667e-08 Emax=1.9222 EJ=2.1560 labels=99
+20 of 20 games: TV error falls with T and Emax settles (last two windows differ by < 0.01)
+time 984.5s

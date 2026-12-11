@@ -1,0 +1,52 @@
+PART 1: finite strict experiments, exact least equilibrium and loss
+d=2  p=1/7  (columns: eps, r_j, m, max labels, loss/eps, (3/2)h/eps, Emax, 2pL_d, Emax-2pL_d, Esum-4pL_d, EJ-2pL_d, Hhalf_max)
+  eps=1e-2 r=[22] m=5 K=28 loss/eps=0.1801 1.5h/eps=0.1786 Emax=1.2302(A) 2pLd=0.4363 Emax-2pLd=0.7939 Esum-4pLd=2.1669 EJ-2pLd=1.3118 Hhalf=2.1536 [0.1s]
+  eps=1e-3 r=[145] m=7 K=153 loss/eps=0.2086 1.5h/eps=0.2082 Emax=1.3565(A) 2pLd=0.5522 Emax-2pLd=0.8044 Esum-4pLd=2.1472 EJ-2pLd=1.2876 Hhalf=3.0055 [0.7s]
+  eps=1e-4 r=[1086] m=10 K=1097 loss/eps=0.1970 1.5h/eps=0.1970 Emax=1.4558(A) 2pLd=0.6344 Emax-2pLd=0.8214 Esum-4pLd=2.1013 EJ-2pLd=1.2589 Hhalf=4.1433 [5.1s]
+  eps=1e-5 r=[8686] m=12 K=8699 loss/eps=0.2055 1.5h/eps=0.2055 Emax=1.5242(A) 2pLd=0.6981 Emax-2pLd=0.8260 Esum-4pLd=2.0930 EJ-2pLd=1.2529 Hhalf=5.6574 [16.4s]
+d=3  p=1/10  (columns: eps, r_j, m, max labels, loss/eps, (3/2)h/eps, Emax, 2pL_d, Emax-2pL_d, Esum-4pL_d, EJ-2pL_d, Hhalf_max)
+  eps=1e-3 r=[145, 4] m=2 K=152 loss/eps=0.0865 1.5h/eps=0.0860 Emax=0.8924(A) 2pLd=0.1318 Emax-2pLd=0.7606 Esum-4pLd=2.3607 EJ-2pLd=1.3949 Hhalf=2.5873 [0.3s]
+  eps=1e-4 r=[1086, 5] m=3 K=1095 loss/eps=0.0658 1.5h/eps=0.0658 Emax=0.9181(A) 2pLd=0.1595 Emax-2pLd=0.7586 Esum-4pLd=2.1493 EJ-2pLd=1.2673 Hhalf=3.5306 [2.2s]
+  eps=1e-5 r=[8686, 5] m=3 K=8695 loss/eps=0.0822 1.5h/eps=0.0822 Emax=0.9478(A) 2pLd=0.1787 Emax-2pLd=0.7691 Esum-4pLd=2.1804 EJ-2pLd=1.2877 Hhalf=5.1363 [17.4s]
+PART 1b: Renyi order 1/2 schedule; coefficient r^(d-1)/S_d of log(1/eps)
+d=2 coefficient=0.333333
+  eps=1e-2 C0=1 r=[22] m=5 loss/eps=0.1801 Hhalf_max=2.1536 coef*log(1/eps)=1.5351 difference=0.6185  Shannon Emax=1.2302 [0.0s]
+  eps=1e-3 C0=1 r=[100] m=11 loss/eps=0.1914 Hhalf_max=2.8084 coef*log(1/eps)=2.3026 difference=0.5058  Shannon Emax=1.4022 [0.2s]
+  eps=1e-4 C0=1 r=[465] m=22 loss/eps=0.2087 Hhalf_max=3.4799 coef*log(1/eps)=3.0701 difference=0.4098  Shannon Emax=1.5611 [0.7s]
+  eps=1e-5 C0=1 r=[2155] m=47 loss/eps=0.2114 Hhalf_max=4.1717 coef*log(1/eps)=3.8376 difference=0.3341  Shannon Emax=1.7450 [2.8s]
+  eps=1e-6 C0=1 r=[10000] m=101 loss/eps=0.2121 Hhalf_max=4.8817 coef*log(1/eps)=4.6052 difference=0.2765  Shannon Emax=1.9429 [15.2s]
+d=3 coefficient=0.142857
+  eps=1e-3 C0=1 r=[52, 8] m=3 loss/eps=0.0966 Hhalf_max=2.0580 coef*log(1/eps)=0.9868 difference=1.0711  Shannon Emax=0.8903 [0.2s]
+  eps=1e-4 C0=1 r=[194, 14] m=4 loss/eps=0.1210 Hhalf_max=2.3919 coef*log(1/eps)=1.3158 difference=1.0761  Shannon Emax=0.9289 [0.7s]
+  eps=1e-5 C0=1 r=[720, 27] m=6 loss/eps=0.1198 Hhalf_max=2.6902 coef*log(1/eps)=1.6447 difference=1.0455  Shannon Emax=0.9773 [1.7s]
+  eps=1e-6 C0=1 r=[2683, 52] m=8 loss/eps=0.1294 Hhalf_max=3.0018 coef*log(1/eps)=1.9736 difference=1.0281  Shannon Emax=1.0193 [5.0s]
+PART 2: weak construction in closed form (loss = (3/2)h), very small eps
+d=2  (eps given as 10^-k; columns: Emax, 2pL_d, Emax-2pL_d, Esum-4pL_d, loss/eps, m)
+  k=5        Emax=1.5242 2pLd=0.6981 diff=0.8260 Esum-4pLd=2.0930 loss/eps=0.206 m=12
+  k=10       Emax=1.7431 2pLd=0.8962 diff=0.8469 Esum-4pLd=2.0597 loss/eps=0.206 m=24
+  k=30       Emax=2.0768 2pLd=1.2101 diff=0.8667 Esum-4pLd=2.0512 loss/eps=0.211 m=70
+  k=100      Emax=2.4313 2pLd=1.5541 diff=0.8773 Esum-4pLd=2.0516 loss/eps=0.214 m=231
+  k=1000     Emax=3.0950 2pLd=2.2119 diff=0.8830 Esum-4pLd=2.0532 loss/eps=0.214 m=2303
+  k=1e5      Emax=4.4117 2pLd=3.5277 diff=0.8840 Esum-4pLd=2.0537 loss/eps=0.214 m=230259
+  k=1e8      Emax=6.3853 2pLd=5.5013 diff=0.8840 Esum-4pLd=2.0537 loss/eps=0.214 m=230258510
+  k=1e10     Emax=7.7011 2pLd=6.8171 diff=0.8840 Esum-4pLd=2.0537 loss/eps=0.214 m=23025850930
+  k=1e12     Emax=9.0169 2pLd=8.1329 diff=0.8840 Esum-4pLd=2.0537 loss/eps=0.214 m=2302585092995
+d=3  (eps given as 10^-k; columns: Emax, 2pL_d, Emax-2pL_d, Esum-4pL_d, loss/eps, m)
+  k=5        Emax=0.9494 2pLd=0.1787 diff=0.7707 Esum-4pLd=2.1819 loss/eps=0.086 m=3
+  k=10       Emax=1.0297 2pLd=0.2286 diff=0.8011 Esum-4pLd=2.1509 loss/eps=0.092 m=4
+  k=30       Emax=1.1422 2pLd=0.2887 diff=0.8535 Esum-4pLd=2.2236 loss/eps=0.113 m=5
+  k=100      Emax=1.2352 2pLd=0.3387 diff=0.8965 Esum-4pLd=2.2936 loss/eps=0.130 m=6
+  k=1000     Emax=1.3458 2pLd=0.4093 diff=0.9364 Esum-4pLd=2.3447 loss/eps=0.144 m=8
+  k=1e5      Emax=1.4496 2pLd=0.5027 diff=0.9469 Esum-4pLd=2.2990 loss/eps=0.142 m=13
+  k=1e8      Emax=1.5513 2pLd=0.5916 diff=0.9598 Esum-4pLd=2.2908 loss/eps=0.144 m=20
+  k=1e10     Emax=1.6067 2pLd=0.6344 diff=0.9722 Esum-4pLd=2.3126 loss/eps=0.149 m=24
+  k=1e12     Emax=1.6416 2pLd=0.6697 diff=0.9719 Esum-4pLd=2.2976 loss/eps=0.147 m=29
+d=4  (eps given as 10^-k; columns: Emax, 2pL_d, Emax-2pL_d, Esum-4pL_d, loss/eps, m)
+  k=30       Emax=0.7686 2pLd=0.0565 diff=0.7121 Esum-4pLd=2.1163 loss/eps=0.048 m=2
+  k=100      Emax=0.8173 2pLd=0.0811 diff=0.7362 Esum-4pLd=2.1823 loss/eps=0.060 m=2
+  k=1000     Emax=0.8367 2pLd=0.1102 diff=0.7265 Esum-4pLd=1.9877 loss/eps=0.051 m=3
+  k=1e5      Emax=0.9185 2pLd=0.1418 diff=0.7767 Esum-4pLd=2.1224 loss/eps=0.069 m=3
+  k=1e8      Emax=1.0079 2pLd=0.1668 diff=0.8411 Esum-4pLd=2.2892 loss/eps=0.087 m=3
+  k=1e10     Emax=0.9839 2pLd=0.1776 diff=0.8063 Esum-4pLd=2.1047 loss/eps=0.072 m=4
+  k=1e12     Emax=1.0134 2pLd=0.1859 diff=0.8275 Esum-4pLd=2.1598 loss/eps=0.078 m=4
+total time 68.6s

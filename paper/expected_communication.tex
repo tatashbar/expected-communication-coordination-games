@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+% expected_communication.tex -- "Expected Communication in Coordination Games".
+% pdflatex only, three passes.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Expected Communication in Coordination Games},pdfauthor={Tohid Atashbar}]{hyperref}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+
+\title{Expected Communication in Coordination Games}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 11 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent How many bits must a designer send, on average, to coordinate players in the least equilibrium? We characterize bounded expected communication using countable weak activation orders. An order with no first active label can be essential. For generic finite binary-action supermodular games, a uniform expected-bit budget suffices for approximating every limiting outcome at a fixed prior, even when unbounded alphabets are necessary, as they are in an open family of games given in Atashbar (2026). In exceptional games with $d$ levels of coordination constraints, the smallest worst-recipient Shannon entropy for payoff error $\varepsilon$ is $2p\log^{(d)}(1/\varepsilon)+O(1)$, where $p$ is the good-state prior and $\log^{(d)}$ is the $d$-fold iterated logarithm. Yet to approximate any one fixed optimal outcome law of the same games in total variation to error $\varepsilon$, the entropy must be of order $\log(1/\varepsilon)$. For each fixed R\'enyi order below one, we also obtain the exact coefficient of $\log(1/\varepsilon)$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} information design; smallest equilibrium; binary-action supermodular games; expected communication; Shannon entropy; R\'enyi entropy.
+
+\noindent\textbf{JEL codes:} C72, D82, D83.
+
+\section{Introduction}
+
+A designer whose messages coordinate adoption may need many different messages, even in a small game. The number of possibilities bounds the cost of a fixed-length encoding. But when rare messages account for most of the possibilities, it can give a misleading account of the bits that must actually be sent. We study the expected length of separate, private, lossless encodings of a designer's recommendations and other signal labels. Incentives are evaluated in the least equilibrium, so favorable coordination cannot simply be assumed.
+
+There are three results. First, the set of outcome laws approachable with a bounded entropy budget is exactly the set that has a countable weak activation representation at that budget. These representations are not games implemented by running infinitely many dates. The order is a mathematical device; in some examples it necessarily has no first high label. Second, for generic payoffs every limiting law can be approached at a uniformly bounded entropy cost, even in games where no fixed alphabet suffices; an open family of such games is given in \cite{capacity}. Third, in a family where the optimal alphabet grows as a power of inverse accuracy, the expected bit budget grows as an iterated logarithm. There the designer can exploit rare labels only by letting the outcome distribution move with the accuracy requirement. Approximating a particular optimal law costs more.
+
+\paragraph{Related work.}
+\cite{mot} give the sequential incentive characterization of smallest-equilibrium implementation in binary-action supermodular games and raise the cardinality question in Section 6.5. Their own sufficiency proof (Theorem A.1(2), Appendix A.1.2) uses a countable type space whose start times have the geometric law $\eta(1-\eta)^m$. That type space implements exactly every outcome with strict sequential obedience under their grain-of-dominance condition, and it has finite Shannon entropy; so in their setting bounded expected communication for such outcomes is already implicit. The geometric smoothing in the proof of Theorem~\ref{thm:generic} is close to their construction. What is added here is the entropy accounting: the characterization of Theorem~\ref{thm:closure}, which needs neither strict obedience nor a dominance state; a uniform bound over all limiting laws of a generic game without a dominance state (Theorem~\ref{thm:generic}); and the sharp Shannon and R\'enyi rates of Sections~\ref{sec:hier} and~\ref{sec:renyi}. The alphabet companion \cite{capacity} studies message counts, gives the generic logarithmic count compiler, and constructs the family used below. We retain the finite game and selection rule but optimize the distribution of messages, which the alphabet bound does not do. \cite{gk} connect persuasion costs with a reduction in entropy of beliefs, and \cite{lt} study persuasion through limited noisy channels. Our measure is the entropy of the messages, not the mutual information between a message and the state. The distinction matters: mutual information with the state is bounded by the entropy of the finite prior even in our examples where the expected bit budget diverges. The coding interpretation uses the lossless source-coding bounds of \cite{shannon} separately on each player's channel.
+
+\section{Model and countable characterization}\label{sec:model}
+
+There are finitely many players and states, with prior $\mu$ positive on each state. Each player chooses $0$ or $1$. Write $g_i(\theta,S)$ for the gain of choosing $1$ rather than $0$ against the set $S$ of other adopters in state $\theta$. Gains are nondecreasing in $S$. An experiment is a joint distribution of state and private types $T_i$ with the given prior. In a finite experiment start all types at $0$, switch any positive-probability type that gains strictly from choosing $1$, and repeat. Monotonicity preserves switched types; the terminal action rule is the least equilibrium. A type's \emph{unnormalized gain} is its expected gain times its probability. The probability law of the state and final adoption set is the outcome law.
+
+Use natural logs and put
+\[
+ E_{\max}=\max_i H(T_i),\qquad
+ E_{\Sigma}=\sum_i H(T_i),\qquad
+ E_J=H(T_1,\ldots,T_n).
+\]
+For a recipient's binary prefix code, expected length lies between $H(T_i)/\log 2$ and that quantity plus one when optimized \cite{ct}. Entropies are in nats. For $d\ge2$, Theorem~\ref{thm:main} reads the same in bits: the smallest expected number of bits to the worst recipient is $2p\log_2^{(d)}(1/\varepsilon)+O(1)$, since changing the base of the inner logarithms moves the outer one by $O(1)$. This coding is a bijective private relabeling of messages; it does not change any posterior or introduce a public timestamp. $E_\Sigma$ corresponds to total expected bits across separate private codes, up to a bounded additive term. $E_J$ is joint entropy as a benchmark, not a claim that joint messages can be sent to separate recipients at that cost without revealing anything else.
+
+A player is \emph{reachable} if it can be added by repeatedly including a player whose gain against the already included set is positive in some positive-prior state, starting from the empty set. No other player can strictly activate in any finite experiment. A \emph{countable weak ordered representation} consists of a countable joint type law with prior $\mu$, one pooled low label for each player and a total order on the positive-mass high labels across players. A high label has nonnegative gain when precisely the earlier high labels choose $1$. A low label has nonpositive gain when all high labels choose $1$. Only reachable players have high labels. Its outcome is obtained by assigning $1$ to all the high labels. The order is not required to be a well-order.
+
+A \emph{limiting law} is a limit, in total variation, of least-equilibrium outcome laws of finite experiments. For an outcome law $\nu$ and a cost $E\in\{E_{\max},E_\Sigma,E_J\}$ put
+\[
+ c_E(\nu)=\lim_{\eta\downarrow0}\ \inf\bigl\{E(e):\ e\ \text{finite},\ \|\mathrm{out}(e)-\nu\|_{TV}\le\eta\bigr\},
+ \qquad \inf\emptyset=+\infty,
+\]
+where $\mathrm{out}(e)$ is the least-equilibrium outcome law of $e$. This is the \emph{limiting minimum cost} of $\nu$. The cost of a countable weak ordered representation is the same functional of its type law; the pooled low label counts as one label. The least equilibrium is taken for finite experiments only. The outcome of a countable representation is defined by assigning $1$ to its high labels; it need not be the least equilibrium of the countable type space. In the example below every label has a negative gain against all-low.
+
+\begin{theorem}\label{thm:closure}
+Fix an outcome law $\nu$ and $E\in\{E_{\max},E_\Sigma,E_J\}$. Then $c_E(\nu)$ equals the infimum of $E$ over the countable weak ordered representations of $\nu$, with value $+\infty$ if there is none. If the cost is finite, the minimum in the countable problem exists. In particular finite expected communication along an approximating sequence does not imply a bounded alphabet or a finite exact implementation.
+\end{theorem}
+
+The sufficiency half of the proof uses two lemmas. Let $\bar g$ bound the absolute values of all gains.
+
+\begin{lemma}[A fixed strict seed]\label{lem:seed}
+Let $i_1,\ldots,i_R$ enumerate the reachable players with witness states $\theta_1,\ldots,\theta_R$: $g_{i_k}(\theta_k,\{i_1,\ldots,i_{k-1}\})>0$. There are a finite experiment $\mathcal S$ with prior $\mu$, labels $\sigma_{i_1},\ldots,\sigma_{i_R}$ and numbers $\gamma_k>0$ such that, starting from all-low, $\sigma_{i_1},\ldots,\sigma_{i_R}$ switch in this order, the unnormalized gain of $\sigma_{i_k}$ at its turn (when exactly $\sigma_{i_1},\ldots,\sigma_{i_{k-1}}$ have switched) being $\gamma_k$.
+\end{lemma}
+\begin{proof}
+Let $g_0=\min_k g_{i_k}(\theta_k,\{i_1,\ldots,i_{k-1}\})$. Choose masses $m_1>\cdots>m_R>0$ with $m_{k+1}\le m_k g_0/(4\bar g)$ and $\sum_{k:\theta_k=\theta}m_k<\mu(\theta)$. Atom $k$ has state $\theta_k$ and mass $m_k$; players $i_1,\ldots,i_k$ hold $\sigma$; each other player holds a fresh label. The rest of the prior of each state $\theta$ is one tuple in which each player holds a label naming $\theta$. When $\sigma_{i_1},\ldots,\sigma_{i_{k-1}}$ have switched, the gain of $\sigma_{i_k}$ is at least $m_kg_0-\bar g\sum_{j>k}m_j\ge m_kg_0/2>0$.
+\end{proof}
+
+\begin{lemma}[Repair]\label{lem:repairE}
+Let $\mathcal T$ be a finite type law with prior $\mu$, one low label per player, a total order $\prec$ on its high labels, only reachable players high, nonpositive pooled low gains against all high labels, and ordered unnormalized gains $\Gamma(t)$ of any sign. Let $\mathcal C_1,\ldots,\mathcal C_q$ be sets of high labels, each inside one player's labels, with probability vectors $\pi_c$ on $\mathcal C_c$ and weights $\delta_c>0$, $\delta=\sum_c\delta_c<1$, such that for every high label $t$ of a player $i_k$
+\[
+ (1-\delta)\Gamma(t)+\gamma_k\sum_{c:\,t\in\mathcal C_c}\delta_c\pi_c(t)>0 .
+\]
+Then there is a finite experiment whose least-equilibrium outcome law is $(1-\delta)\,\mathrm{out}(\mathcal T)+\delta\,\mathrm{out}(\mathcal S)$, where $\mathrm{out}(\mathcal T)$ assigns $1$ to all high labels of $\mathcal T$, and whose costs satisfy, for each player and for the joint type,
+\[
+ H\le h(\delta)+\delta\log q+(1-\delta)H_{\mathcal T}+\delta\bigl(H_{\mathcal S}+\max_cH(\pi_c)\bigr),
+\]
+where $h$ is the binary entropy function.
+\end{lemma}
+\begin{proof}
+With probability $1-\delta$ draw from $\mathcal T$. With probability $\delta_c$ draw from a copy $\mathcal S^c$ of the seed with fresh labels, and, if $\mathcal C_c$ belongs to player $i_k$, replace the label $\sigma^c_{i_k}$ by a label of $\mathcal C_c$ drawn from $\pi_c$ independently of everything else. Switch in this order: for each $c$, the labels $\sigma^c_{i_1},\ldots,\sigma^c_{i_{k-1}}$; then the high labels of $\mathcal T$ in the order $\prec$; then, for each $c$, the labels $\sigma^c_{i_{k+1}},\ldots,\sigma^c_{i_R}$; then any further label with a strictly positive gain. In the first and third groups each gain is $\delta_c$ times a gain of Lemma~\ref{lem:seed}: for the third group, the replaced label $\sigma^c_{i_k}$ has become labels of $\mathcal T$ that have all switched. In the second group, when a label $t\in\mathcal C_c$ of player $i_k$ has its turn, the switched labels of the copy $\mathcal S^c$ held by other players are exactly $\sigma^c_{i_1},\ldots,\sigma^c_{i_{k-1}}$, so the copy contributes $\delta_c\pi_c(t)\gamma_k$ and the gain of $t$ is the left side of the displayed inequality. Low labels of $\mathcal T$ occur only in the $\mathcal T$ branch and keep their nonpositive gains. Inside each copy the further switches are those of the least equilibrium of $\mathcal S$. The entropy bound is $H(T)\le H(\text{branch})+H(T\mid\text{branch})$ with $H(\text{branch})\le h(\delta)+\delta\log q$; in a copy the type is a function of the seed type and of the draw from $\pi_c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:closure}]
+For necessity take a sequence with bounded costs and laws converging to $\nu$. Pool the low labels in each finite experiment; their gains at final actions average and the strict high order is unchanged. Entropy weakly falls. Index high labels of each actor by descending marginal probability, using a separate index for the low label. For any $N\ge2$, mass beyond the first $N$ high labels is at most $H(T_i)/\log N$: each label in that tail has probability at most $1/N$. The cost bounds all marginal entropies (joint Shannon entropy dominates each marginal), and a union bound gives tightness of the joint law over the countable product of indices. A diagonal subsequence converges pointwise and, by tightness, in total variation. Refine the subsequence so the relative ranks of every pair of positive limiting high labels stabilize. They define a total order, possibly with no initial element. For any high label, its unnormalized gain converges: on finite joint index sets all relevant comparisons stabilize; outside them the tail is uniformly small and payoffs are bounded. In detail, let $P_n$ be the pooled and re-indexed joint law of state and index tuple, $P$ its limit, and $\prec_n$, $\prec$ the orders. For a label $(i,k)$ of positive limiting mass,
+\[
+ \Gamma_n(i,k)=\sum_{\theta,t_{-i}}P_n(\theta,k,t_{-i})\,
+   g_i\bigl(\theta,\{j\ne i:\ t_j\ \text{high},\ (j,t_j)\prec_n(i,k)\}\bigr)>0 .
+\]
+Given $\eta>0$ take a finite set $F$ of tuples $t_{-i}$ with $P(t_{-i}\notin F)\le\eta$. A tuple in $F$ that contains a label of zero limiting mass has $P_n$-probability tending to zero. On every other tuple of $F$ the predecessor set is constant for large $n$. With $|g_i|\le\bar g$ and $\|P_n-P\|_{TV}\to0$ this gives $\limsup_n|\Gamma_n(i,k)-\Gamma(i,k)|\le2\bar g\eta$, where $\Gamma$ is computed from $P$ and $\prec$. Hence $\Gamma(i,k)\ge0$. The pooled low gain against all high labels is a bounded function of the tuple, so it converges and stays nonpositive. The outcome law is $\nu$, and reached players remain reachable. Shannon entropies of the limiting marginals and joint law are lower semicontinuous by Fatou's lemma applied to nonnegative entropy summands. This also applies to the finite sum and maximum of marginal entropies. The same compactness argument for countable representations with a bounded minimizing sequence gives a minimizer.
+
+For sufficiency retain finitely many high labels of each player. Merge all omitted highs of that player into one new high label and move these new labels to the start. Keep the relative order on retained labels. This operation preserves the outcome law and all final low gains. It can only improve a retained label's gain: any omitted rival label that used to precede it still precedes it, and moving a later rival earlier cannot hurt it. The new labels have total negative gain bounded by a constant times the omitted mass. Entropy does not increase under the pooling.
+
+For sufficiency, apply Lemma~\ref{lem:repairE} to the truncated table: for each player $i_k$ with omitted mass $o_k>0$ take the class of its pooled high label with weight $\delta_c=2\bar g\,o_k/\gamma_k+\eta_N$, and the class of its retained high labels with $\pi_c$ proportional to their masses and weight $\delta_c=\eta_N$, where $\eta_N\downarrow0$. Retained labels have $\Gamma\ge0$ and the pooled label has $\Gamma\ge-\bar g\,o_k$, so the displayed inequality holds. Here $H(\pi_c)=H(T_{i_k}\mid T_{i_k}\ \text{retained})\le H(T_{i_k})/\Pr(T_{i_k}\ \text{retained})$, which stays bounded as the truncation grows. Since $\delta\to0$, the outcome laws converge to $\nu$ in total variation and each cost is at most that of the representation plus $o(1)$.
+\end{proof}
+
+\paragraph{An order with no first high label.}
+Consider two players, states $G,B,D$ of probabilities $1/4,1/2,1/4$, and symmetric adoption gains $1$ in $G$, $-1$ in $D$, and $-1$ against low or $2$ against high in $B$. The target has both adopt only in $B$. Pooled lows receive aggregate gain zero. In $B$ use alternating labels at ranks $\ldots,-2,-1,0$. On the pair of consecutive labels $(j,j+1)$ put mass $2^j/2$ for $j\le-1$. These masses sum to $1/2$. Each rank below zero has net gain $2(2^{j-1}/2)-2^j/2=0$ and the last has positive gain. Marginals have geometric tails and finite entropy. Both players are reachable through $G$. But the first positive high label in any well-ordered representation would occur only in state $B$, with its rival not yet high, so it would have strictly negative gain. The target is approachable with bounded expected communication but no well-ordered weak representation. A sequence of experiments with a bounded number of labels would give, by the argument of Theorem~\ref{thm:closure}, a representation with finitely many labels, hence a well-ordered one. So the target needs unbounded alphabets, at bounded entropy.
+
+\section{Generic bounded expected communication}
+
+\begin{theorem}\label{thm:generic}
+For fixed numbers of players and states, outside a proper algebraic exceptional set of adoption-gain tables, every finite binary-action supermodular game admits a uniform bounded cost for approximation of all its limiting laws at any fixed prior. This holds for $E_{\max},E_\Sigma,E_J$. These entropy bounds do not require a common dominance state.
+\end{theorem}
+
+\begin{proof}
+We recall the algebraic construction from \cite{capacity} and track its message probabilities. An ordered lift specifies positive masses $x_a$ on finitely many state/adoption/order atoms $a$, consistent with the prior, with pooled low obedience and nonnegative ordered aggregate gains. Let $c_{ia}$ be $i$'s gain at the ordered predecessors of atom $a$, zero if absent. Give the adopters fixed increasing integer offsets $s_{ia}$. Write $M_{ia}(X)=x_a c_{ia}X^{s_{ia}}$ for rows with aggregate gain zero among active actors. Thus $M(1)\mathbf1=0$.
+
+For generic gains, every feasible such binding row set has full row rank at $1$. To see why, before multiplying by the atom masses, each actor's row is parameterized by independent coefficients on indicator vectors grouping identical state/predecessor situations. These vectors span a subspace containing a nonzero nonnegative vector. The subspaces have independent representatives exactly when the sum of the subspaces of each collection has dimension at least the size of that collection (the linear form of Rado's theorem \cite{rado}). If a minimal collection fails, its sum has dimension one less than its size, and generic rows span that sum. They then cannot all annihilate the strictly positive mass vector. In the other case generic rows are independent. There are only finitely many supports and binding subsets; the finitely many excluded minors define a proper algebraic exceptional set in the full space of gain coordinates. See \cite{capacity} for the rank argument and ordered-flow formulation.
+
+Take a column minor $B(X)$ invertible at $1$ and the remaining columns $C(X)$. Set the free components to $(\det B(X)/\det B(1))\mathbf1$. Put the remaining components equal to
+\[ -\operatorname{adj}(B(X))C(X)\mathbf1/\det B(1). \]
+ These are polynomials with $q(1)=\mathbf1$ and $M(X)q(X)=0$. Convolve each $q_a$ with a two-sided geometric probability mass function $\rho_t\propto r^{-|t|}$, $r>1$ sufficiently close to one. A finite shift changes $\rho_t$ by a multiplicative factor uniformly close to one, so every $q_a*\rho$ is positive and bounded above by $C\rho_t$. Nonbinding gain rows have positive total gain and also become pointwise positive by the same argument. Binding rows become identically zero. Assign the resulting start times on the integers to each atom, adding offsets to get type labels; low labels stay pooled. Order the labels by their integer and break ties between players arbitrarily; inside one realized tuple the integers are distinct, so the gains do not depend on the tie-break. This is a countable weak ordered representation of the exact target law. The geometric tails, finitely many packet categories and finite shifts give finite Shannon entropy. Indeed $\Pr(T_i=k)\le C r^{-|k|}$ for every player, and the joint tuple is determined by the atom and its start. For example the cross-entropy against a geometric reference bounds it by a constant plus a constant times the expected absolute rank. Theorem~\ref{thm:closure} converts the countable representation to finite strict approximations with bounded cost.
+
+At a fixed prior, consider nonnegative flows through the Boolean lattice of adopter sets, one lattice for each state, with the prior, a nonnegative aggregate ordered gain for each player, pooled low obedience, and flow only through reachable players. They form a compact polytope; so does its image $\mathcal P$ in the space of outcome laws. Every limiting law lies in $\mathcal P$: a finite experiment with its actual order of switches gives such a flow, and $\mathcal P$ is closed. Each vertex $v$ of $\mathcal P$ is the outcome law of a flow, which decomposes into finitely many ordered atoms of positive mass, that is, into an ordered lift. By the construction above $v$ has a countable weak ordered representation of finite cost $c(v)$, so by Theorem~\ref{thm:closure} finite experiments of cost at most $c(v)+1$ approach it. A limiting law is a convex combination $\sum_k\lambda_kv_k$ of vertices. Run the experiment for $v_k$ with probability $\lambda_k$, with disjoint label sets, low labels included. Every label names its branch, so the least equilibrium is the union of those of the branches, total variation errors average, and each cost is at most $n\log V+\max_kc(v_k)+1$, where $V$ is the number of vertices. In particular $\mathcal P$ is exactly the set of limiting laws.
+\end{proof}
+
+\section{The exceptional hierarchy: sharp bounds}\label{sec:hier}
+
+Here is the game used for the sharp separation, reproduced to make the rate argument checkable. For $d\ge2$ put $\ell=d-1$. Players are $A,B$ and $C_j,D_j$ for $1\le j\le\ell$. Each state in Table~\ref{tab:table} has probability $p=1/(4+3\ell)$. A listed actor earns the indicated adoption gain minus ten for each missing predecessor in that row. An unlisted actor's gain is always $-10$. The designer's payoff for adopter set $S$ is
+\[
+  |S|/10 +(v_\theta-|T_\theta|/10)\mathbf1\{T_\theta\subseteq S\},
+\]
+where $T_\theta$ is the listed set. The objective increases strictly whenever an actor adopts.
+
+\begin{table}[ht]
+\centering
+\caption{Payoff formulas for the depth-$d$ game.}\label{tab:table}
+\begin{tabular}{@{}lll@{}}
+\toprule
+State&Order and adoption gains&$v_\theta$\\
+\midrule
+$G$&$A^{+1},B^{+1}$&$1$\\
+$M$&$B^{-1},A^{-1}$&$3$\\
+$H$&$A^{-2},C_1^{+1}$&$1/2$\\
+$W$&$B^{-1}$&$1$\\
+$E_j$&$C_j^{-1},D_j^{+1}$&$1$\\
+$F_j$, $j<\ell$&$D_j^{-1},A^{-2},C_j^{+1},C_{j+1}^{+1}$&$1$\\
+$F_\ell$&$D_\ell^{-1},A^{-1},C_\ell^{+1}$&$1$\\
+$U_j$&$C_j^{-1}$&$2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Write $L_j=\log^{(j)}(1/\varepsilon)$ for $j$ iterated natural logarithms, for $\varepsilon$ small enough. Let $E^*(\varepsilon)$ be the infimum over finite experiments giving payoff within $\varepsilon$ of the supremum. The cost used will be indicated as a subscript. An \emph{optimal limiting law} is a limiting law of designer value $4p$.
+\begin{theorem}\label{thm:main}
+For each fixed $d\ge2$, as $\varepsilon\downarrow0$,
+\[
+ E^*_{\max}(\varepsilon)=E^*_J(\varepsilon)+O(1)
+       =2pL_d+O(1),\qquad
+ E^*_{\Sigma}(\varepsilon)=4pL_d+O(1),
+\]
+where each $O(1)$ depends only on $d$. For any fixed optimal limiting law (value $4p$) in the same game, the cost to match it in total variation to error $\varepsilon$ is instead $\Theta(\log(1/\varepsilon))$, for all three entropy measures.
+\end{theorem}
+
+\begin{lemma}[The cut bounds]\label{lem:cuts}
+The supremum of designer value is $4p$. For any actual finite experiment write $\Delta=4p-\mathbb E[w]$, and let $f_j$ be the mass of realized $F_j$ packets with the full listed adoption order; set $f_0=0$. At each type of actor $C_j,D_j$ or $A$ that is between the $D_j$ and $C_j$ endpoints of such an $F_j$ packet (including at either endpoint), the incident full listed $F_j$ mass is at most $C(\Delta+f_{j-1})$. At each $A$ or $B$ label the combined incident listed $G,M$ mass is at most $C(\Delta+\sum_j f_j)$. Their total mass over labels of either player is $2p-O(\Delta+\sum_j f_j)$. These bounds hold for every legal one-at-a-time order of switches of a finite experiment, with $C$ depending only on $d$.
+\end{lemma}
+\begin{proof}
+Weight the ordered gains by $2$ for $A,C_j$ and $1$ for $B,D_j$. Add this weighted gain to the designer payoff. The maximum score is $4$ in $G$, attained only in the listed order; in $H$ it is zero, attained only by empty adoption; in the remaining states it is zero, attained by empty adoption and the full listed order. To check this, outsiders cost at least $10-1/10$ and do not affect other gains, a non-prefix list loses at least ten in weighted gains, and proper nonempty prefixes outside $G$ have weighted gains at most $-1$ and designer payoff at most $3/10$. The proper prefix in $G$ scores $2.1$. The full listed $H$ order has score $-3/2$. Thus $\Delta$ equals the nonnegative expected score deficit plus the sum of the nonnegative weighted type gains. All off-score orders have total mass $O(\Delta)$, and the total actual activation gain of each actor is $O(\Delta)$. The gain bound and the following construction show that $4p$ is the supremum.
+
+At a cut in the actual order, consider minus the gains so far of $C_j$ and $D_j$. In each listed $E_j$ or $F_j$ packet the contribution is $1$ between those two players and zero otherwise. A listed $U_j$ contribution is nonnegative. The previous tier's $F_{j-1}$ is the only maximizing order contributing negatively. Exceptional orders contribute $O(\Delta)$ uniformly at every cut. Therefore the mass open between $D_j$ and $C_j$ is at most $C(\Delta+f_{j-1})$. Use the cut just before or after each endpoint, and the cut just after the internal $A$ activation, for the label bounds.
+
+At another cut use $A$'s accumulated gain minus $B$'s. Every maximizing $G$ and $M$ packet contributes $1$ while open and zero when closed; a maximizing $W$ contributes nonnegatively. Only the $F_j$ packets debit that sum, by at most $2\sum_j f_j$. Each incident $G$ or $M$ packet crosses the cut just before or after its own $A$ or $B$ label. Finally, listed $G$ packets have mass $p-O(\Delta)$. The total gain of $A$ is this mass minus listed $M$ mass minus $\sum_j a_j f_j$, with additive error $O(\Delta)$, where $a_j=2$ for $j<\ell$ and $a_\ell=1$. It is itself $O(\Delta)$. This gives the stated combined mass.
+\end{proof}
+
+\paragraph{Shannon lower bound.}
+\begin{lemma}\label{lem:event}
+Let $\mathcal E_1,\ldots,\mathcal E_k$ be disjoint events of an experiment with $f_s=\Pr(\mathcal E_s)>0$, and let $i$ be a player with $\Pr(\mathcal E_s\cap\{T_i=t\})\le u_s$ for every label $t$. Then
+$H(T_i)\ge\sum_s f_s\max\{0,\log(f_s/u_s)\}$.
+\end{lemma}
+\begin{proof}
+Let $Z=s$ on $\mathcal E_s$ and $Z=0$ elsewhere. Then $H(T_i)\ge H(T_i\mid Z)\ge\sum_sf_sH(T_i\mid\mathcal E_s)$. Each $\Pr(T_i=t\mid\mathcal E_s)$ is at most $u_s/f_s$, so $H(T_i\mid\mathcal E_s)\ge\log(f_s/u_s)$.
+\end{proof}
+
+Let $E=E_{\max}$ and take $\Delta\le\varepsilon$. At each tier, apply Lemma~\ref{lem:cuts} to the $D_j$ label:
+\[
+ E\ge f_j\log\frac{f_j}{C(\varepsilon+f_{j-1})}.
+\]
+Since $2p<1$, an experiment with $E>L_d$ satisfies the claimed bound trivially. Assume $E\le L_d$. Then $f_j=O((1+E)/L_j)$. Induct on $j$: for $f_j<1/L_j$ the claim is immediate; otherwise the logarithm is at least $(1-o(1))L_j$ by the previous bound (for $j=1$ use $f_0=0$). In particular every $f_j$ vanishes.
+
+Set $x=\varepsilon+\sum_j f_j$ and $t=\varepsilon+\sum_{j<\ell}f_j$. Then $tL_\ell=o(1)$ and $\log(1/[C(\varepsilon+f_{\ell-1})])\ge L_\ell/2$ for small $\varepsilon$. On actor $A$, charge the disjoint listed $G,M$ event and the listed $F_\ell$ event in one partition. Their masses and label bounds are given by the lemma. Since $x\log(1/x)$ and $-f_\ell\log f_\ell$ are bounded, this gives
+\[
+ H(T_A)\ge 2p\log(1/x)+(L_\ell/2)x-O(1).
+\]
+Minimizing the right side over $x>0$ gives $2pL_d-O(1)$. It also lower bounds joint entropy. Applying just the main packet bound to $B$ and adding gives $E_\Sigma\ge4p\log(1/x)+(L_\ell/2)x-O(1)$, hence $4pL_d-O(1)$. The same remark serves for $E_\Sigma$ and $E_J$, which dominate $E_{\max}$, since $4p<1$.
+
+\paragraph{A flexible strict construction.}
+Use integer counts $r_1,\ldots,r_\ell$ of iterations in successive tiers and $m$ principal rounds. Let $w_0=h$, $w_j=h\prod_{i\le j}r_i$, and $u=2h+\sum_j a_jw_j$. Choose $h$ so that $mu=p$. Start $H$ mass $h$ and $G$ mass $2h$ at one common $A$ label. At tier $j$, the first $C_j$ label has its credit $w_{j-1}$ from the preceding tier, or from $H$ for $j=1$. It starts an $E_j$ packet of mass $w_{j-1}$. The $D_j$ credit finishing that packet funds the start of an equal $F_j$ packet. Its $A$ debit is paid with $a_j w_{j-1}$ in fresh $G$ packets, whose $B$ switches are postponed. Its $C_j$ credit opens the next $E_j$ packet, or funds a final $U_j$ packet at the last iteration. Each $F_j$ packet's $C_{j+1}$ endpoint, if present, waits until the first $C_{j+1}$ label in the next tier, supplying total credit $w_j$. All these endpoint orders match the table.
+
+The accumulated good-state stock awaiting $B$ is now $u$. Use $m-1$ main bridges: $B$'s completion of $G$ mass $u$ funds equal $M$ mass; $A$'s completion of $M$ funds another $G$ mass $u$. In the last round $B$ spends its credit on $W$ mass $u$. Total good-state mass is exactly $p$, $M$ mass is $(m-1)u$, and the other masses fit their priors because each is at most $u$. Put all residues at one pooled low label per player. Weak activation gains balance and the only score loss is $(3/2)h$ from $H$. Keep all $G$ masses fixed and scale $H,M,W$ by $\xi<1$. At each $C_j,D_j$ spend only the fraction $\xi$ of actual incoming credit on the outgoing $E_j,F_j,U_j$ packet as appropriate. Every positive gain at these labels exceeds its debit; all $A,B$ gains are then strict because $G$ gains are unchanged and debits fall. Every low label is obedient: either all actors are low in a state outside $G$ or that actor is unlisted. This constructs a finite least equilibrium and converges to all weak masses as $\xi\uparrow1$.
+
+For Shannon choose provisional scales $t_0=\varepsilon$, $t_j=1/L_j$ and
+\[
+ r_j=\lceil t_j/t_{j-1}\rceil,\qquad m=\lceil C_0 L_\ell\rceil .
+\]
+Then $h=\Theta(\varepsilon)$ with $(3/2)h\le\varepsilon/2$ for large fixed $C_0$, and $w_j=\Theta(1/L_j)$. In every tier the labels have count $O(r_j+1)$ and total mass $O(w_j+w_{j-1})$ per actor. This includes the actual good-state packets used by $A$ to fund the $F_j$ debits. A category with mass $s$ and $N$ labels contributes at most $s\log N$ to entropy after its category is specified; the entropy of the finite category partition is bounded. Since $\log(r_j+1)=O(L_j)$, each tier contributes $O(1)$. The main $A,B$ categories use $O(m)$ labels and carry at most $2p$ per actor. All other actors have bounded entropy. For joint entropy, consider the state/type tuples by the same packets: the principal category has mass at most $2p$ and $O(m)$ tuples, and each auxiliary category again has mass $O(w_j)$ and $O(r_j+1)$ tuples (including the sponsor $G$ tuples). This proves the asserted upper bounds. For each finite parameter choice take $\xi$ close enough to one that the additional loss fits the budget. Finite-scheme continuity of entropy, or the same category bounds, preserves the estimates.
+
+\paragraph{Fixed optimal law.}
+For a fixed optimal target, total variation error at most $\varepsilon$ implies $\Delta=O(\varepsilon)$ and the mass of a listed full $F_j$ differs from its prescribed terminal mass by at most $O(\varepsilon)$: incorrect orders have mass $O(\Delta)$. If the first positive target $F_j$ exists, its predecessor has mass $O(\varepsilon)$, so the event-conditioned bound on $D_j$ gives a logarithmic lower bound. If no such target-positive tier exists, the main label bound gives it. For the upper bound take an ordered lift $(x_a)$ of the target (it exists because the flow polytope is closed) with offsets $0\le s_{ia}\le S$. For an integer $K$ give atom $a$ the start $\tau\in\{1,\ldots,K\}$ with mass $x_a/K$ and give its adopter $i$ the label $\tau+s_{ia}$. The gain of label $k$ of player $i$ is $K^{-1}\sum_ax_ac_{ia}\mathbf 1\{1\le k-s_{ia}\le K\}$. For $S<k\le K$ this is $K^{-1}$ times the aggregate gain, hence nonnegative; each of the at most $2S$ other labels of the player has gain at least $-\bar g/K$. Apply Lemma~\ref{lem:repairE} with one class of weight $2\bar g/(K\gamma_k)$ for each of these boundary labels and, for each player, the class of the remaining labels with uniform $\pi_c$ and weight $1/K$. The result is a finite experiment with at most $K+S+O(1)$ labels per player whose outcome law is within $O(1/K)$ of the target. With $K$ of order $1/\varepsilon$ every marginal entropy is at most $\log(1/\varepsilon)+O(1)$, and $E_J\le E_\Sigma$. This proves Theorem~\ref{thm:main}.
+
+By Theorem~\ref{thm:closure}, no optimal limiting law of this game has a countable weak ordered representation of finite cost.
+
+\section{A sharp R\'enyi comparison}\label{sec:renyi}
+
+For $0<\alpha<1$ put $H_\alpha(T)=\log(\sum_t\Pr(T=t)^\alpha)/(1-\alpha)$, the R\'enyi entropy \cite{renyi} of order $\alpha$. Let $R^*_{\max,\alpha}(\varepsilon)$ be the infimum of the maximum marginal $H_\alpha$ over the same payoff constraint.
+\begin{theorem}\label{thm:renyi}
+Let $r=1-\alpha$, $S_d=1+r+\cdots+r^{d-1}$. For each fixed $0<\alpha<1$ in the depth-$d$ game,
+\[
+ R^*_{\max,\alpha}(\varepsilon)=
+ \frac{r^{d-1}}{S_d}\log(1/\varepsilon)+O_{d,\alpha}(1).
+\]
+The statement is pointwise in $\alpha$; its error bound is not uniform near Shannon entropy.
+\end{theorem}
+\begin{proof}
+For an experiment define $R=\max_i\sum_t\Pr(T_i=t)^\alpha$. For an event of mass $f$ with incident label masses $q_t\le c$, the actual label probabilities dominate $q_t$, so $R\ge\sum_t q_t^\alpha\ge f/c^r$. The tier cut gives $f_j\le C R(\varepsilon+f_{j-1})^r$. Writing $S_j=1+\cdots+r^{j-1}$, induction gives $f_j\le C_j R^{S_j}\varepsilon^{r^j}$. These bounds increase with $j$ because $R\ge1$, $\varepsilon\le1$. The clean good event has mass bounded below and its main label cap is $C(\varepsilon+\sum f_j)$, so $R^{S_d}\ge c\varepsilon^{-r^d}$.
+
+For the upper bound set $\zeta=r^d/S_d$, $\beta_0=1$ and $\beta_j=r\beta_{j-1}-\zeta$ for $1\le j\le\ell$. They decrease and $\beta_\ell=\zeta/r>0$. Use the flexible compiler with $r_j=\lceil\varepsilon^{\beta_j-\beta_{j-1}}\rceil$ and $m=\lceil C_0\varepsilon^{-\beta_\ell}\rceil$. Again $h=\Theta(\varepsilon)$ and the payoff budget is met for large fixed $C_0$ and sufficiently strict repair. A category of at most $N$ labels and mass $s$ contributes at most $N^r s^\alpha$ to the sum of powered probabilities. If label categories overlap, splitting them gives an upper bound by subadditivity of the power $\alpha$. The auxiliary category at tier $j$ costs at most order $\varepsilon^{\beta_j-r\beta_{j-1}}=\varepsilon^{-\zeta}$, and the main category costs at most order $\varepsilon^{-r\beta_\ell}=\varepsilon^{-\zeta}$. This proves the matching upper bound. Taking logs and dividing by $r$ yields the stated coefficient.
+\end{proof}
+
+For Shannon entropy, conditioning on the state changes each cost by at most a game-dependent constant: $H(T)-H(T\mid\theta)=I(T;\theta)\le H(\theta)$. Thus the leading Shannon rates are unchanged under that accounting convention. This does not claim a recipient who does not know the state can use the state-conditioned code.
+
+As $\alpha$ tends to zero the coefficient tends to $1/d$, matching the logarithm of the alphabet rate in \cite{capacity}. Shannon's different iterated-logarithmic behavior is not obtained by a uniform limit of the fixed-$\alpha$ expansion. The distinction is operational: categories with tiny total mass can still be costly for a criterion that puts relatively high weight on rare labels, while their contribution to an expected code length can remain bounded.
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.2 (OpenAI) and Claude Fable~5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs, the first programs and the first draft were obtained mainly with Astra~6.2; Claude Fable~5.2 was used for the independent checks described below and for the corrections that came out of them. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Theorems~\ref{thm:closure}, \ref{thm:generic}, \ref{thm:main} and~\ref{thm:renyi}, Lemmas~\ref{lem:seed} to~\ref{lem:event}, the example with no first high label in Section~\ref{sec:model} and the remark on state-conditioned codes after Theorem~\ref{thm:renyi} are proved in the text; the proofs contain no computer-assisted step. The game of Section~\ref{sec:hier} is reproduced from \cite{capacity}, and the proofs here do not use the results of that text. Quoted from \cite{capacity} and not proved here: that an open family of games needs unbounded alphabets (used only in the abstract and the introduction), and the message counts of the game of Section~\ref{sec:hier} (used only in the introduction and in the remark on the limit $\alpha\to0$ after Theorem~\ref{thm:renyi}). Also quoted: the linear form of Rado's theorem \cite{rado}, the coding bounds \cite{shannon,ct}, and the results of the works discussed under related work. Every proof was checked again, step by step, in a separate AI-assisted check, and the steps it had to supply are now written out in the text. The score claims in the proof of Lemma~\ref{lem:cuts} were checked by listing every ordered list of distinct players in every state, outsiders included: 455 lists for $d=2$, 19{,}570 for $d=3$ and 1{,}424{,}813 for $d=4$. The construction of Section~\ref{sec:hier} was rebuilt twice in exact rational arithmetic, with the least equilibrium computed by iteration from all-low: in five parameter choices for $d=2,3,4$, where it is the intended one for $\xi=0.999$ and not for $\xi=1$, as the text says; and along the Shannon schedule for $d=2,3$ and $\varepsilon=10^{-2}$ to $10^{-5}$, with loss at most $\varepsilon$ in every case. For $d=2$ and $p=1/7$, $E_{\max}-2pL_2$ stayed between $0.79$ and $0.89$ from $\varepsilon=10^{-2}$ down to $\varepsilon=10^{-300}$ (closed form of the weak construction beyond $10^{-5}$); $E_\Sigma-4pL_d$ stayed between $2.09$ and $2.37$ and $E_J-2pL_d$ between $1.25$ and $1.40$ in the exact runs. For Theorem~\ref{thm:renyi}, the exponents of the proof were checked, and the largest marginal $H_\alpha$ minus $(r^{d-1}/S_d)\log(1/\varepsilon)$ stayed bounded for $d=2,3,4$ and $\alpha=0.2,0.5,0.8$ down to $\varepsilon=10^{-300}$ in closed form, and for $\alpha=1/2$, $d=2,3$ and $\varepsilon$ down to $10^{-6}$ in exact runs. A search for $d=2$ at $\varepsilon=10^{-3}$ and $10^{-4}$ over 90 variants of the construction and 85 merges of labels found no experiment with loss at most $\varepsilon$ whose worst-recipient entropy was more than $0.08$ nats below that of the schedule of the text. The example of Section~\ref{sec:model} was truncated at $N=8$ to $48$ and repaired as in Lemma~\ref{lem:repairE}: the least equilibrium was the intended one in every case, the total variation to the target fell from $0.12$ to $1.1\times10^{-13}$, the marginal entropies converged to $1.227166$ and $1.068037$, those of the countable representation, and the alphabet grew to 44 labels per player. The geometric compiler of Theorem~\ref{thm:generic} was run on 20 random two-player, two-state games: the total variation error fell to about $10^{-8}$ while $E_{\max}$ and $E_J$ converged. No case failed. The two programs that came with the first draft reproduced their recorded output exactly. Each reference with a DOI was checked against its Crossref record; the entry for R\'enyi (1961), which has none, agrees with its Project Euclid listing as shown in search results and with two citing sources. Of Morris, Oyama, and Takahashi we read the working-paper version of 15 January 2024 (Section 6.5 and Appendix A.1.2); the descriptions of the other works were checked against their abstracts. A keyword search of arXiv, the web and GitHub on 11 December 2026 found no earlier work that measures a designer's private messages by Shannon or R\'enyi entropy, or by expected code length, under smallest-equilibrium selection, and no iterated-logarithm communication bound in games.
+
+\textbf{Limits:} Actions are binary, the games are finite and supermodular, the prior is fixed, and the cost is the entropy of the private messages, not their mutual information with the state. Theorem~\ref{thm:main} and Theorem~\ref{thm:renyi} are proved for one family of games, and the constants in their $O(1)$ terms are not computed. The lower bounds of Theorems~\ref{thm:main} and~\ref{thm:renyi}, the fixed-law rate and the necessity half of Theorem~\ref{thm:closure} rest on the proofs alone: the computations show only that the constructions meet the bounds, and the search covered variants of the construction, not all experiments. No program tests a lower bound, Theorem~\ref{thm:closure} or the lower half of Theorem~\ref{thm:renyi}. Of the published programs, \texttt{check\_entropy\_construction.py} uses eight fixed parameter choices that are not tied to $\varepsilon$, so its entropies say nothing about the rates, and \texttt{check\_geometric\_compiler.py} computes no entropy; the rates are tested by \texttt{check\_hierarchy\_entropy.py} and \texttt{check\_lower\_bound\_search.py}. The score lists for $d=4$, the five parameter choices with $\xi$, the truncations of the example and the closed-form R\'enyi checks for $\alpha=0.2$ and $0.8$ were made with separate programs that are not included. For $d=3$ and $d=4$ the iterated logarithm stays below $2$ at every $\varepsilon$ a computer can represent, so the computations there show only that the differences stay bounded. Generic full rank in Theorem~\ref{thm:generic} was not tested on random games, and the geometric compiler was run on one two-state template. R\'enyi orders other than $0.2$, $0.5$ and $0.8$ were not computed. The statements quoted from \cite{capacity} rest on that text. The checks share the limits of AI-assisted checking, and the results have not yet been peer reviewed.
+
+{\sloppy\textbf{Programs and saved outputs:} The five programs are written in Python~3 and are at \url{https://github.com/tatashbar/expected-communication-coordination-games}, in the folder \texttt{code}. They use the standard library; probabilities, incentives, least equilibria and payoff losses are computed in exact rational arithmetic, and entropies are evaluated in floating point. \texttt{check\_entropy\_construction.py} (about 4 minutes) checks the score claims of Lemma~\ref{lem:cuts} for $d=2,3$, builds the construction of Section~\ref{sec:hier} at eight parameter choices with the least equilibrium computed from the joint type distribution, and checks the masses of the example in Section~\ref{sec:model}. \texttt{check\_geometric\_compiler.py} (under a minute) checks the polynomial kernel and the geometric start times of Theorem~\ref{thm:generic} for one game. \texttt{check\_hierarchy\_entropy.py} (about 1 minute) runs the construction of Section~\ref{sec:hier} along the schedule of the proof and the order-$1/2$ schedule of Theorem~\ref{thm:renyi}. \texttt{check\_lower\_bound\_search.py} (about 12 minutes) searches variants of the construction for $d=2$ and measures the constants of Lemma~\ref{lem:cuts}. \texttt{check\_generic\_geometric.py} (about 16 minutes) runs the geometric compiler of Theorem~\ref{thm:generic} on 20 random games. The file \texttt{code/README.md} gives the command of each program and what it does not check; the saved outputs are in \texttt{code/outputs}. The proofs establish the bounds; the programs reproduce concrete instances of the constructions.\par}
+
+\begin{thebibliography}{99}
+\bibitem{capacity} Atashbar, T. (2026). The Value of Private Message Capacity: Algebraic Criteria and a Hierarchy of Rates. Zenodo. \href{https://doi.org/10.5281/zenodo.25105799}{doi:10.5281/zenodo.25105799}.
+\bibitem{ct} Cover, T. M., and J. A. Thomas (2006). \emph{Elements of Information Theory}, 2nd ed. Hoboken, NJ: Wiley. \href{https://doi.org/10.1002/047174882X}{doi:10.1002/047174882X}.
+\bibitem{gk} Gentzkow, M., and E. Kamenica (2014). Costly Persuasion. \emph{American Economic Review: Papers \& Proceedings} 104(5), 457--462. \href{https://doi.org/10.1257/aer.104.5.457}{doi:10.1257/aer.104.5.457}.
+\bibitem{lt} Le Treust, M., and T. Tomala (2019). Persuasion with Limited Communication Capacity. \emph{Journal of Economic Theory} 184, 104940. \href{https://doi.org/10.1016/j.jet.2019.104940}{doi:10.1016/j.jet.2019.104940}.
+\bibitem{mot} Morris, S., D. Oyama, and S. Takahashi (2024). Implementation via Information Design in Binary-Action Supermodular Games. \emph{Econometrica} 92(3), 775--813. \href{https://doi.org/10.3982/ECTA19149}{doi:10.3982/ECTA19149}.
+\bibitem{rado} Rado, R. (1942). A Theorem on Independence Relations. \emph{The Quarterly Journal of Mathematics} os-13(1), 83--89. \href{https://doi.org/10.1093/qmath/os-13.1.83}{doi:10.1093/qmath/os-13.1.83}.
+\bibitem{renyi} R\'enyi, A. (1961). On Measures of Entropy and Information. In \emph{Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and Probability}, Vol.~1, 547--561. Berkeley: University of California Press.
+\bibitem{shannon} Shannon, C. E. (1948). A Mathematical Theory of Communication. \emph{Bell System Technical Journal} 27(3), 379--423, \href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{doi:10.1002/j.1538-7305.1948.tb01338.x}; and 27(4), 623--656, \href{https://doi.org/10.1002/j.1538-7305.1948.tb00917.x}{doi:10.1002/j.1538-7305.1948.tb00917.x}.
+\end{thebibliography}
+\end{document}

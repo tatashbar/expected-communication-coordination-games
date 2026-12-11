@@ -1,0 +1,98 @@
+eps=1e-3: grid over (r1, m), feasible = least-equilibrium loss <= eps
+  r1=   36 m= 2 loss/eps=  2.8208 feasible=0 Emax=1.3019  GMratio=2.027 F1ratio=0.666
+  r1=   36 m= 3 loss/eps=  1.8809 feasible=0 Emax=1.2487  GMratio=2.027 F1ratio=0.666
+  r1=   36 m= 4 loss/eps=  1.4109 feasible=0 Emax=1.2465  GMratio=2.027 F1ratio=0.666
+  r1=   36 m= 5 loss/eps=  1.1289 feasible=0 Emax=1.2597  GMratio=2.027 F1ratio=0.666
+  r1=   36 m= 6 loss/eps=  0.9409 feasible=1 Emax=1.2781  GMratio=2.027 F1ratio=0.666
+  r1=   36 m= 8 loss/eps=  0.7058 feasible=1 Emax=1.3181  GMratio=2.027 F1ratio=0.666
+  r1=   36 m=10 loss/eps=  0.5648 feasible=1 Emax=1.3567  GMratio=2.027 F1ratio=0.666
+  r1=   36 m=12 loss/eps=  0.4707 feasible=1 Emax=1.3919  GMratio=2.027 F1ratio=0.666
+  r1=   36 m=16 loss/eps=  0.3531 feasible=1 Emax=1.4532  GMratio=2.027 F1ratio=0.665
+  r1=   72 m= 2 loss/eps=  1.4485 feasible=0 Emax=1.4033  GMratio=2.014 F1ratio=0.666
+  r1=   72 m= 3 loss/eps=  0.9659 feasible=1 Emax=1.3166  GMratio=2.014 F1ratio=0.666
+  r1=   72 m= 4 loss/eps=  0.7246 feasible=1 Emax=1.2975  GMratio=2.014 F1ratio=0.666
+  r1=   72 m= 5 loss/eps=  0.5798 feasible=1 Emax=1.3006  GMratio=2.014 F1ratio=0.666
+  r1=   72 m= 6 loss/eps=  0.4832 feasible=1 Emax=1.3122  GMratio=2.014 F1ratio=0.666
+  r1=   72 m= 8 loss/eps=  0.3625 feasible=1 Emax=1.3438  GMratio=2.014 F1ratio=0.666
+  r1=   72 m=10 loss/eps=  0.2901 feasible=1 Emax=1.3772  GMratio=2.014 F1ratio=0.665
+  r1=   72 m=12 loss/eps=  0.2418 feasible=1 Emax=1.4091  GMratio=2.014 F1ratio=0.665
+  r1=   72 m=16 loss/eps=  0.1815 feasible=1 Emax=1.4661  GMratio=2.014 F1ratio=0.665
+  r1=  145 m= 2 loss/eps=  0.7292 feasible=1 Emax=1.5049  GMratio=2.007 F1ratio=0.666
+  r1=  145 m= 3 loss/eps=  0.4862 feasible=1 Emax=1.3844  GMratio=2.007 F1ratio=0.666
+  r1=  145 m= 4 loss/eps=  0.3648 feasible=1 Emax=1.3485  GMratio=2.007 F1ratio=0.666
+  r1=  145 m= 5 loss/eps=  0.2919 feasible=1 Emax=1.3414  GMratio=2.007 F1ratio=0.666
+  r1=  145 m= 6 loss/eps=  0.2433 feasible=1 Emax=1.3462  GMratio=2.007 F1ratio=0.666
+  r1=  145 m= 8 loss/eps=  0.1825 feasible=1 Emax=1.3694  GMratio=2.007 F1ratio=0.666
+  r1=  145 m=10 loss/eps=  0.1461 feasible=1 Emax=1.3977  GMratio=2.007 F1ratio=0.665
+  r1=  145 m=12 loss/eps=  0.1218 feasible=1 Emax=1.4262  GMratio=2.007 F1ratio=0.665
+  r1=  145 m=16 loss/eps=  0.0914 feasible=1 Emax=1.4789  GMratio=2.007 F1ratio=0.665
+  r1=  290 m= 2 loss/eps=  0.3671 feasible=1 Emax=1.6050  GMratio=2.003 F1ratio=0.666
+  r1=  290 m= 3 loss/eps=  0.2448 feasible=1 Emax=1.4512  GMratio=2.003 F1ratio=0.666
+  r1=  290 m= 4 loss/eps=  0.1836 feasible=1 Emax=1.3986  GMratio=2.003 F1ratio=0.666
+  r1=  290 m= 5 loss/eps=  0.1469 feasible=1 Emax=1.3815  GMratio=2.003 F1ratio=0.666
+  r1=  290 m= 6 loss/eps=  0.1225 feasible=1 Emax=1.3797  GMratio=2.003 F1ratio=0.666
+  r1=  290 m= 8 loss/eps=  0.0919 feasible=1 Emax=1.3945  GMratio=2.003 F1ratio=0.665
+  r1=  290 m=10 loss/eps=  0.0735 feasible=1 Emax=1.4178  GMratio=2.003 F1ratio=0.665
+  r1=  290 m=12 loss/eps=  0.0613 feasible=1 Emax=1.4429  GMratio=2.003 F1ratio=0.665
+  r1=  290 m=16 loss/eps=  0.0460 feasible=1 Emax=1.4915  GMratio=2.003 F1ratio=0.664
+  r1=  580 m= 2 loss/eps=  0.1842 feasible=1 Emax=1.7046  GMratio=2.002 F1ratio=0.666
+  r1=  580 m= 3 loss/eps=  0.1228 feasible=1 Emax=1.5176  GMratio=2.002 F1ratio=0.666
+  r1=  580 m= 4 loss/eps=  0.0921 feasible=1 Emax=1.4484  GMratio=2.002 F1ratio=0.666
+  r1=  580 m= 5 loss/eps=  0.0737 feasible=1 Emax=1.4214  GMratio=2.002 F1ratio=0.666
+  r1=  580 m= 6 loss/eps=  0.0614 feasible=1 Emax=1.4129  GMratio=2.002 F1ratio=0.666
+  r1=  580 m= 8 loss/eps=  0.0461 feasible=1 Emax=1.4194  GMratio=2.002 F1ratio=0.665
+  r1=  580 m=10 loss/eps=  0.0369 feasible=1 Emax=1.4378  GMratio=2.002 F1ratio=0.665
+  r1=  580 m=12 loss/eps=  0.0308 feasible=1 Emax=1.4596  GMratio=2.002 F1ratio=0.665
+  r1=  580 m=16 loss/eps=  0.0231 feasible=1 Emax=1.5039  GMratio=2.002 F1ratio=0.664
+  best grid point r1=36 m=6 Emax=1.2781; 2pL_2=0.5522; Emax-2pL_2=0.7259
+  merge search: 60 tries, 0 accepted, Emax 1.2781 -> 1.2781
+eps=1e-4: grid over (r1, m), feasible = least-equilibrium loss <= eps
+  r1=  271 m= 2 loss/eps=  3.9248 feasible=0 Emax=1.5952  GMratio=2.004 F1ratio=0.667
+  r1=  271 m= 3 loss/eps=  2.6166 feasible=0 Emax=1.4447  GMratio=2.004 F1ratio=0.667
+  r1=  271 m= 4 loss/eps=  1.9625 feasible=0 Emax=1.3937  GMratio=2.004 F1ratio=0.667
+  r1=  271 m= 5 loss/eps=  1.5700 feasible=0 Emax=1.3776  GMratio=2.004 F1ratio=0.667
+  r1=  271 m= 6 loss/eps=  1.3084 feasible=0 Emax=1.3764  GMratio=2.004 F1ratio=0.667
+  r1=  271 m= 8 loss/eps=  0.9813 feasible=1 Emax=1.3920  GMratio=2.004 F1ratio=0.667
+  r1=  271 m=10 loss/eps=  0.7851 feasible=1 Emax=1.4158  GMratio=2.004 F1ratio=0.667
+  r1=  271 m=12 loss/eps=  0.6543 feasible=1 Emax=1.4413  GMratio=2.004 F1ratio=0.666
+  r1=  271 m=16 loss/eps=  0.4907 feasible=1 Emax=1.4902  GMratio=2.004 F1ratio=0.666
+  r1=  543 m= 2 loss/eps=  1.9660 feasible=0 Emax=1.6951  GMratio=2.002 F1ratio=0.667
+  r1=  543 m= 3 loss/eps=  1.3107 feasible=0 Emax=1.5113  GMratio=2.002 F1ratio=0.667
+  r1=  543 m= 4 loss/eps=  0.9831 feasible=1 Emax=1.4437  GMratio=2.002 F1ratio=0.667
+  r1=  543 m= 5 loss/eps=  0.7865 feasible=1 Emax=1.4176  GMratio=2.002 F1ratio=0.667
+  r1=  543 m= 6 loss/eps=  0.6554 feasible=1 Emax=1.4097  GMratio=2.002 F1ratio=0.667
+  r1=  543 m= 8 loss/eps=  0.4916 feasible=1 Emax=1.4170  GMratio=2.002 F1ratio=0.667
+  r1=  543 m=10 loss/eps=  0.3933 feasible=1 Emax=1.4359  GMratio=2.002 F1ratio=0.667
+  r1=  543 m=12 loss/eps=  0.3277 feasible=1 Emax=1.4580  GMratio=2.002 F1ratio=0.666
+  r1=  543 m=16 loss/eps=  0.2458 feasible=1 Emax=1.5028  GMratio=2.002 F1ratio=0.666
+  r1= 1086 m= 2 loss/eps=  0.9848 feasible=1 Emax=1.7945  GMratio=2.001 F1ratio=0.667
+  r1= 1086 m= 3 loss/eps=  0.6566 feasible=1 Emax=1.5776  GMratio=2.001 F1ratio=0.667
+  r1= 1086 m= 4 loss/eps=  0.4924 feasible=1 Emax=1.4934  GMratio=2.001 F1ratio=0.667
+  r1= 1086 m= 5 loss/eps=  0.3940 feasible=1 Emax=1.4573  GMratio=2.001 F1ratio=0.667
+  r1= 1086 m= 6 loss/eps=  0.3283 feasible=1 Emax=1.4429  GMratio=2.001 F1ratio=0.667
+  r1= 1086 m= 8 loss/eps=  0.2462 feasible=1 Emax=1.4419  GMratio=2.001 F1ratio=0.667
+  r1= 1086 m=10 loss/eps=  0.1970 feasible=1 Emax=1.4558  GMratio=2.001 F1ratio=0.667
+  r1= 1086 m=12 loss/eps=  0.1642 feasible=1 Emax=1.4746  GMratio=2.001 F1ratio=0.666
+  r1= 1086 m=16 loss/eps=  0.1231 feasible=1 Emax=1.5152  GMratio=2.001 F1ratio=0.666
+  r1= 2172 m= 2 loss/eps=  0.4929 feasible=1 Emax=1.8937  GMratio=2.000 F1ratio=0.667
+  r1= 2172 m= 3 loss/eps=  0.3286 feasible=1 Emax=1.6437  GMratio=2.000 F1ratio=0.667
+  r1= 2172 m= 4 loss/eps=  0.2464 feasible=1 Emax=1.5430  GMratio=2.000 F1ratio=0.667
+  r1= 2172 m= 5 loss/eps=  0.1972 feasible=1 Emax=1.4970  GMratio=2.000 F1ratio=0.667
+  r1= 2172 m= 6 loss/eps=  0.1643 feasible=1 Emax=1.4760  GMratio=2.000 F1ratio=0.667
+  r1= 2172 m= 8 loss/eps=  0.1232 feasible=1 Emax=1.4667  GMratio=2.000 F1ratio=0.667
+  r1= 2172 m=10 loss/eps=  0.0986 feasible=1 Emax=1.4756  GMratio=2.000 F1ratio=0.667
+  r1= 2172 m=12 loss/eps=  0.0822 feasible=1 Emax=1.4911  GMratio=2.000 F1ratio=0.666
+  r1= 2172 m=16 loss/eps=  0.0616 feasible=1 Emax=1.5276  GMratio=2.000 F1ratio=0.666
+  r1= 4344 m= 2 loss/eps=  0.2465 feasible=1 Emax=1.9928  GMratio=2.000 F1ratio=0.667
+  r1= 4344 m= 3 loss/eps=  0.1644 feasible=1 Emax=1.7098  GMratio=2.000 F1ratio=0.667
+  r1= 4344 m= 4 loss/eps=  0.1233 feasible=1 Emax=1.5926  GMratio=2.000 F1ratio=0.667
+  r1= 4344 m= 5 loss/eps=  0.0986 feasible=1 Emax=1.5367  GMratio=2.000 F1ratio=0.667
+  r1= 4344 m= 6 loss/eps=  0.0822 feasible=1 Emax=1.5090  GMratio=2.000 F1ratio=0.667
+  r1= 4344 m= 8 loss/eps=  0.0616 feasible=1 Emax=1.4915  GMratio=2.000 F1ratio=0.667
+  r1= 4344 m=10 loss/eps=  0.0493 feasible=1 Emax=1.4954  GMratio=2.000 F1ratio=0.667
+  r1= 4344 m=12 loss/eps=  0.0411 feasible=1 Emax=1.5077  GMratio=2.000 F1ratio=0.666
+  r1= 4344 m=16 loss/eps=  0.0308 feasible=1 Emax=1.5400  GMratio=2.000 F1ratio=0.666
+  best grid point r1=271 m=8 Emax=1.3920; 2pL_2=0.6344; Emax-2pL_2=0.7576
+  merge search: 25 tries, 0 accepted, Emax 1.3920 -> 1.3920
+largest GM ratio seen 2.027, largest F1 ratio seen 0.667 (lemma: bounded by C)
+time 715.2s

@@ -1,0 +1,11 @@
+Ordered score checks: 1 455
+Ordered score checks: 2 19570
+tiers=(4,), main=3, max alphabet=8, strict gap=0.0185097849, max H=1.027546, joint H=1.598556, sum H=2.641887, max H(1/2)=1.502194
+tiers=(20,), main=4, max alphabet=25, strict gap=0.0054483764, max H=1.196237, joint H=1.765701, sum H=3.055569, max H(1/2)=2.093030
+tiers=(45,), main=5, max alphabet=51, strict gap=0.00272269599, max H=1.267815, joint H=1.803191, sum H=3.155370, max H(1/2)=2.449179
+tiers=(12, 3), main=4, max alphabet=20, strict gap=0.0010522933, max H=0.863346, joint H=1.270043, sum H=2.182331, max H(1/2)=1.678418
+tiers=(32, 4), main=5, max alphabet=42, strict gap=0.000339257095, max H=0.905507, joint H=1.274556, sum H=2.209931, max H(1/2)=1.911755
+tiers=(36, 5, 2), main=4, max alphabet=48, strict gap=8.3874021e-05, max H=0.698896, joint H=1.025686, sum H=1.770533, max H(1/2)=1.638498
+tiers=(60, 6, 4), main=5, max alphabet=76, strict gap=2.66271749e-05, max H=0.733079, joint H=1.026685, sum H=1.791102, max H(1/2)=1.738411
+tiers=(24, 4, 3, 2), main=4, max alphabet=38, strict gap=3.1410134e-05, max H=0.590055, joint H=0.863566, sum H=1.496450, max H(1/2)=1.443378
+Unequal-tier exact prior and smallest equilibrium, entropy displays, and reverse-order checks PASS
